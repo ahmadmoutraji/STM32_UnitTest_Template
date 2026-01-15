@@ -9,6 +9,7 @@
 #include "tx_api.h"
 #include "app_main.h"
 #include "main.h"
+#include "app_led.h"
 
 #define STACK_SIZE 2048
 
@@ -18,14 +19,10 @@ static uint8_t thread_stack[STACK_SIZE];
 static void main_thread(ULONG args)
 {
 	// Turn off all LEDs
-	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, GPIO_PIN_SET);
-	HAL_GPIO_WritePin(LED4_GPIO_Port, LED4_Pin, GPIO_PIN_SET);
+	SetAllLed(OFF);
 
 	for(;;) {
-
-		HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+		ToggleLED(LED1);
 		tx_thread_sleep(1000);
 	}
 }
